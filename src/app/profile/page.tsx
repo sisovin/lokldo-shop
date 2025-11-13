@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import UpdateButton from "@/components/UpdateButton";
 import { updateUser } from "@/lib/actions";
 import { wixClientServer } from "@/lib/wixClientServer";
@@ -17,9 +19,7 @@ const ProfilePage = async () => {
   }
 
   const orderRes = await wixClient.orders.searchOrders({
-    search: {
-      filter: { "buyerInfo.contactId": { $eq: user.member?.contactId } },
-    },
+    filter: { "buyerInfo.contactId": { $eq: user.member?.contactId } },
   });
 
   return (
@@ -73,7 +73,7 @@ const ProfilePage = async () => {
       <div className="w-full md:w-1/2">
         <h1 className="text-2xl">Orders</h1>
         <div className="mt-12 flex flex-col">
-          {orderRes.orders.map((order) => (
+          {orderRes.orders?.map((order) => (
             <Link
               href={`/orders/${order._id}`}
               key={order._id}

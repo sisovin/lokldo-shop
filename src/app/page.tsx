@@ -7,32 +7,14 @@ import Slider from "@/components/Slider";
 import { WixClientContext } from "@/context/wixContext";
 import { useWixClient } from "@/hooks/useWixClient";
 import { wixClientServer } from "@/lib/wixClientServer";
-import { Suspense, useContext, useEffect } from "react";
+import { Suspense } from "react";
 
 const HomePage = async () => {
+  const wixClient = await wixClientServer();
 
-  // TEST (FETCHING ON THE CLIENT COMPONENT)
+   const res = await wixClient.products.queryProducts().find();
 
-  // const wixClient = useWixClient()
-
-  // useEffect(() => {
-  //   const getProducts = async () => {
-  //     const res = await wixClient.products.queryProducts().find();
-
-  //     console.log(res)
-  //   };
-
-  //   getProducts();
-  // }, [wixClient]);
-  
-
-  // TEST (FETCHING ON THE SERVER COMPONENT)
-
-  // const wixClient = await wixClientServer();
-
-  // const res = await wixClient.products.queryProducts().find();
-
-  // console.log(res);
+   console.log(res);
 
   return (
     <div className="">
@@ -46,13 +28,15 @@ const HomePage = async () => {
           />
         </Suspense>
       </div>
-      <div className="mt-24">
+      <div className="flex-col mt-24">
         <h1 className="text-2xl px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64 mb-12">
           Categories
         </h1>
-        <Suspense fallback={<Skeleton />}>
-          <CategoryList />
-        </Suspense>
+        <div className="px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64">
+          <Suspense fallback={<Skeleton />}>
+            <CategoryList />
+          </Suspense>
+        </div>
       </div>
       <div className="mt-24 px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64">
         <h1 className="text-2xl">New Products</h1>

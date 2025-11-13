@@ -1,3 +1,5 @@
+export const dynamic = 'force-dynamic';
+
 import Filter from "@/components/Filter";
 import ProductList from "@/components/ProductList";
 import Skeleton from "@/components/Skeleton";
@@ -6,18 +8,46 @@ import Image from "next/image";
 import { Suspense } from "react";
 
 const ListPage = async ({ searchParams }: { searchParams: any }) => {
+  const params = await searchParams;
   const wixClient = await wixClientServer();
 
-  const cat = await wixClient.collections.getCollectionBySlug(
-    searchParams.cat || "all-products"
-  );
+  let cat;
+  try {
+    const apiKey = process.env.WIX_API_KEY;
+    const response = await fetch('https://www.wixapis.com/business-management/v1/categories/query', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${apiKey}`,
+        'wix-account-id': process.env.NEXT_PUBLIC_WIX_CLIENT_ID!,
+      },
+      body: JSON.stringify({
+        query: { filter: { slug: params.cat || "all-products" } },
+        tree: { appNamespace: "wix-stores" },
+        paging: { limit: 1 }
+      })
+    });
+    const text = await response.text();
+    let data = {};
+    if (text.trim()) {
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        console.error("Failed to parse JSON response:", text);
+      }
+    }
+    cat = (data as any).categories && (data as any).categories[0] ? { category: (data as any).categories[0] } : { category: { name: "All Products", _id: "00000000-000000-000000-000000000001" } };
+  } catch (error) {
+    console.error("Error fetching category:", error);
+    cat = { category: { name: "All Products", _id: "00000000-000000-000000-000000000001" } }; // Default
+  }
 
   return (
     <div className="px-4 md:px-8 lg:px-16 xl:px-32 2xl:px-64 relative">
       {/* CAMPAIGN */}
       <div className="hidden bg-pink-50 px-4 sm:flex justify-between h-64">
         <div className="w-2/3 flex flex-col items-center justify-center gap-8">
-          <h1 className="text-4xl font-semibold leading-[48px] text-gray-700">
+          <h1 className="text-4xl font-semibold leading-12 text-gray-700">
             Grab up to 50% off on
             <br /> Selected Products
           </h1>
@@ -32,11 +62,11 @@ const ListPage = async ({ searchParams }: { searchParams: any }) => {
       {/* FILTER */}
       <Filter />
       {/* PRODUCTS */}
-      <h1 className="mt-12 text-xl font-semibold">{cat?.collection?.name} For You!</h1>
+      <h1 className="mt-12 text-xl font-semibold">{cat?.category?.name} For You!</h1>
       <Suspense fallback={<Skeleton/>}>
         <ProductList
           categoryId={
-            cat.collection?._id || "00000000-000000-000000-000000000001"
+            cat.category?._id || "00000000-000000-000000-000000000001"
           }
           searchParams={searchParams}
         />

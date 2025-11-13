@@ -1,7 +1,9 @@
 {
-  "name": "ecomstarter",
-  "version": "0.1.0",
+  "name": "lokdo-shop",
+  "version": "1.0.0",
   "private": true,
+  "description": "A modern ecommerce application built with Next.js, featuring Wix integrations for stores, members, and redirects.",
+  "author": "Chieng Sisovin",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -9,29 +11,32 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@wix/ecom": "^1.0.540",
-    "@wix/members": "^1.0.77",
-    "@wix/redirects": "^1.0.44",
-    "@wix/sdk": "^1.9.1",
-    "@wix/stores": "^1.0.141",
-    "isomorphic-dompurify": "^2.9.0",
+    "@wix/ecom": "^1.0.1462",
+    "@wix/members": "^1.0.369",
+    "@wix/redirects": "^1.0.99",
+    "@wix/sdk": "^1.17.4",
+    "@wix/stores": "^1.0.556",
+    "isomorphic-dompurify": "^2.31.0",
     "js-cookie": "^3.0.5",
-    "next": "14.2.2",
-    "react": "^18",
-    "react-confetti": "^6.1.0",
-    "react-dom": "^18",
+    "jsdom": "^27.2.0",
+    "next": "^16.0.1",
+    "react": "19.2",
+    "react-confetti": "^6.4.0",
+    "react-dom": "19.2",
     "timeago.js": "^4.0.2",
     "zustand": "^4.5.2"
   },
   "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.17",
     "@types/js-cookie": "^3.0.6",
     "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
     "eslint": "^8",
     "eslint-config-next": "14.2.2",
-    "postcss": "^8",
-    "tailwindcss": "^3.4.1",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.17",
     "typescript": "^5"
-  }
+  },
+  "packageManager": "pnpm@10.18.0+sha512.e804f889f1cecc40d572db084eec3e4881739f8dec69c0ff10d2d1beff9a4e309383ba27b5b750059d7f4c149535b6cd0d2cb1ed3aeb739239a4284a68f40cfa"
 }

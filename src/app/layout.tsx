@@ -8,7 +8,7 @@ import { WixClientContextProvider } from "@/context/wixContext";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Lama Dev E-Commerce Application",
+  title: "LokdoShop Dev E-Commerce Application",
   description: "A complete e-commerce application with Next.js and Wix",
 };
 
@@ -18,8 +18,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={inter.className}>
+    <html lang="en" suppressHydrationWarning={true}>
+      <body className={inter.className} suppressContentEditableWarning={true} suppressHydrationWarning={true}>
         <WixClientContextProvider>
           <Navbar />
           {children}

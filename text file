@@ -1,0 +1,105 @@
+PS D:\laragon\www\lokdo-shop> tree /F
+Folder PATH listing for volume DATA
+Volume serial number is 500C-2F06
+
+```md
+D:.
+│   .env.local
+│   .eslintrc.json
+│   .gitignore
+│   .pnpmrc
+│   globals.d.ts
+│   next-env.d.ts
+│   next.config.mjs
+│   package-lock.json
+│   package.json
+│   pnpm-lock.yaml
+│   pnpm-workspace.yaml
+│   postcss.config.mjs
+│   README.md
+│   tailwind.config.ts
+│   text file
+│   tsconfig.json
+│
+├───public
+│       cart.png
+│       catalog_products.csv
+│       category.png
+│       discover.png
+│       facebook.png
+│       instagram.png
+│       logo.png
+│       mastercard.png
+│       menu.png
+│       notification.png
+│       paypal.png
+│       pinterest.png
+│       product.png
+│       profile.png
+│       search.png
+│       skrill.png
+│       star.png
+│       visa.png
+│       woman.png
+│       x.png
+│       youtube.png
+│
+└───src
+    │   middleware.ts
+    │
+    ├───app
+    │   │   favicon.ico
+    │   │   globals.css
+    │   │   layout.tsx
+    │   │   page.tsx
+    │   │   pagetsx.backup
+    │   │
+    │   ├───list
+    │   │       page.tsx
+    │   │
+    │   ├───login
+    │   │       page.tsx
+    │   │
+    │   ├───orders
+    │   │   └───[id]
+    │   │           page.tsx
+    │   │
+    │   ├───profile
+    │   │       page.tsx
+    │   │
+    │   ├───success
+    │   │       page.tsx
+    │   │
+    │   └───[slug]
+    │           page.tsx
+    │
+    ├───components
+    │       Add.tsx
+    │       CartModal.tsx
+    │       CategoryList.tsx
+    │       CustomizeProducts.tsx
+    │       Filter.tsx
+    │       Footer.tsx
+    │       Menu.tsx
+    │       Navbar.tsx
+    │       NavIcons.tsx
+    │       Pagination.tsx
+    │       ProductImages.tsx
+    │       ProductList.tsx
+    │       Reviews.tsx
+    │       SearchBar.tsx
+    │       Skeleton.tsx
+    │       Slider.tsx
+    │       UpdateButton.tsx
+    │
+    ├───context
+    │       wixContext.tsx
+    │
+    ├───hooks
+    │       useCartStore.ts
+    │       useWixClient.tsx
+    │
+    └───lib
+            actions.ts
+            wixClientServer.ts
+```
